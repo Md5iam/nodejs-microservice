@@ -24,4 +24,9 @@
   - Zod DTO validation (`validateBody` middleware) and centralized `AppError` / `errorHandler`.
   - Neon PostgreSQL database with SQL migration (`001_create_products.sql`) and atomic stock reservation/release queries.
   - Jest + Supertest integration tests with mocked `pool.query`.
+- **`order-service` (Port 3002 — Completed):**
+  - Separate `order_db` database in Neon with `orders` and `order_items` SQL migration (`001_create_orders.sql`).
+  - Transactional `OrderService.createOrder` using `BEGIN / COMMIT / ROLLBACK` and server-side `totalAmount` calculation.
+  - REST API (`POST /api/orders`, `GET /api/orders`, `GET /api/orders/:id`, `PATCH /api/orders/:id/status`) with Zod DTO validation.
+  - Jest + Supertest integration tests mocking `pool.connect()` and `pool.query()`.
 

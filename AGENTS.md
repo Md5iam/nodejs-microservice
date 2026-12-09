@@ -590,21 +590,39 @@ Your job is to make me understand every important engineering decision so that I
 
 and when a section complete add the usmmary in .agents/COMPLETE.md ... so that if i go other conversation i cantrack(u can do this much code only incodebase nothing else )
 
-## Git Commit Message Rules
+## Git Commit Rules (Mandatory)
 
-- After every logically complete implementation step, provide a suitable Git commit message.
-- A single conversation can have multiple commit messages. Do not wait until an entire phase is completed.
-- If multiple files are changed as part of one feature, provide one commit message covering those changes.
-- Do not generate commit messages for every tiny code snippet or explanation.
-- Use clear, meaningful commit messages following Conventional Commits.
+Follow a separate-commit-per-file workflow throughout the entire project.
 
-### Expected Output
+- Every created, modified, or deleted file must have its **own separate Git commit**.
+- After providing the complete code for one file, immediately provide that file's Git commit message and commands before moving to the next file.
+- Never combine changes from multiple files into one commit, even when those files belong to the same feature or implementation step.
+- If one implementation step changes three files, provide three separate commits. A single conversation can therefore contain multiple commits.
+- Do not wait until a feature, section, topic, or phase is complete before providing a commit message.
+- Use a clear Conventional Commit message. Keep each commit limited to its one file.
+- Show the exact file-specific commands so I can commit each file independently:
 
-After completing each implementation step, provide:
+  ```bash
+  git add path/to/file
+  git commit -m "type(scope): describe the change"
+  ```
 
-**Git Commit Message:**
-`feat(order-service): implement order creation endpoint`
+- For example, if the implementation changes these two files, provide two separate commits:
 
-Do not execute Git commits automatically. Only provide the commit message so I can commit manually.
+  **File 1: `services/inventory-service/jest.config.ts` (Create)**
+  ```bash
+  git add services/inventory-service/jest.config.ts
+  git commit -m "test(inventory-service): add Jest configuration"
+  ```
+
+  **File 2: `services/inventory-service/package.json` (Modify)**
+  ```bash
+  git add services/inventory-service/package.json
+  git commit -m "chore(inventory-service): update package scripts and dependencies"
+  ```
+
+- If the same file needs additional changes in a later implementation step, provide a new commit for that later change.
+- Do not execute Git commands or create commits automatically. Only provide the commands and messages for me to run manually.
+- Do not generate commit messages for explanations, theory, or code snippets that are not intended to change a project file.
 
 **Teach me step by step. Explain before coding. Let me write the code. Review my implementation. Never take away the learning process by doing everything for me.**

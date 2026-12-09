@@ -1,0 +1,19 @@
+# Completed Learning Progress
+
+## Phase 1: Distributed Systems Foundations (Completed)
+
+### Topics Covered
+1. **Distributed Systems Fundamentals:** Independent processes communicating over a network with no shared memory or shared clock.
+2. **Fallacies of Distributed Computing:** Why assumptions like reliable networks, zero latency, infinite bandwidth, and static IPs break in production (solved with timeouts, service discovery, caching, and security).
+3. **Partial Failures and Network Failures:** Handling situations where some services are healthy while others crash or drop packets, using **Graceful Degradation** for non-essential features.
+4. **Network Latency and Timeouts:** Preventing **Cascading Failures** and **Timeout Mismatches** by configuring proper cascading timeouts and idempotency keys.
+5. **CAP Theorem and PACELC:** Understanding Consistency vs. Availability during network partitions, and Latency vs. Consistency during normal operation (e.g., CP for Payments/Inventory, AP/EL for views/notifications).
+6. **Strong Consistency vs. Eventual Consistency:** Using Strong Consistency inside a single service's database and Eventual Consistency across microservices (with clear pending states in the UI).
+7. **Replication Fundamentals:** Leader–Follower replication, synchronous vs. asynchronous replication lag, and **Read-After-Write Consistency**.
+8. **Partitioning and Sharding Basics:** Splitting large datasets across shards using a good **Shard Key** (like `customer_id`), and understanding cross-shard query trade-offs.
+9. **Service Decomposition:** Splitting services by **business capabilities** (high cohesion, low coupling) rather than database tables or technical layers to avoid a Distributed Monolith.
+10. **Domain-Driven Design (DDD) and Bounded Contexts:** Keeping each microservice as its own Bounded Context with its own data model and database (e.g., Order Service storing `user_id` rather than querying Auth DB directly).
+
+## Phase 2: Node.js, TypeScript, and Express.js (Skipped)
+- Skipped at user's request (already familiar with Node.js, TypeScript, and Express.js basics). Will revisit any specific middleware/error-handling details as needed during Phase 3.
+

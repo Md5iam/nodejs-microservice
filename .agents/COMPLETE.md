@@ -17,3 +17,11 @@
 ## Phase 2: Node.js, TypeScript, and Express.js (Skipped)
 - Skipped at user's request (already familiar with Node.js, TypeScript, and Express.js basics). Will revisit any specific middleware/error-handling details as needed during Phase 3.
 
+## Phase 3: Build Independent Microservices (In Progress)
+- **Monorepo Setup:** Configured root `package.json` with npm workspaces (`services/*`) and `.gitignore`.
+- **`inventory-service` (Port 3003 — Completed):**
+  - Layered architecture (`routes` → `controllers` → `services` → `db/pool`) with `app.ts` separated from `server.ts`.
+  - Zod DTO validation (`validateBody` middleware) and centralized `AppError` / `errorHandler`.
+  - Neon PostgreSQL database with SQL migration (`001_create_products.sql`) and atomic stock reservation/release queries.
+  - Jest + Supertest integration tests with mocked `pool.query`.
+

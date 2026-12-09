@@ -17,16 +17,21 @@
 ## Phase 2: Node.js, TypeScript, and Express.js (Skipped)
 - Skipped at user's request (already familiar with Node.js, TypeScript, and Express.js basics). Will revisit any specific middleware/error-handling details as needed during Phase 3.
 
-## Phase 3: Build Independent Microservices (In Progress)
+## Phase 3: Build Independent Microservices (Completed)
 - **Monorepo Setup:** Configured root `package.json` with npm workspaces (`services/*`) and `.gitignore`.
 - **`inventory-service` (Port 3003 — Completed):**
   - Layered architecture (`routes` → `controllers` → `services` → `db/pool`) with `app.ts` separated from `server.ts`.
   - Zod DTO validation (`validateBody` middleware) and centralized `AppError` / `errorHandler`.
-  - Neon PostgreSQL database with SQL migration (`001_create_products.sql`) and atomic stock reservation/release queries.
+  - Neon PostgreSQL database (`neondb`) with SQL migration (`001_create_products.sql`) and atomic stock reservation/release queries.
   - Jest + Supertest integration tests with mocked `pool.query`.
 - **`order-service` (Port 3002 — Completed):**
   - Separate `order_db` database in Neon with `orders` and `order_items` SQL migration (`001_create_orders.sql`).
   - Transactional `OrderService.createOrder` using `BEGIN / COMMIT / ROLLBACK` and server-side `totalAmount` calculation.
   - REST API (`POST /api/orders`, `GET /api/orders`, `GET /api/orders/:id`, `PATCH /api/orders/:id/status`) with Zod DTO validation.
   - Jest + Supertest integration tests mocking `pool.connect()` and `pool.query()`.
+- **`payment-service` (Port 3004 — Completed):**
+  - Separate `payment_db` database in Neon with `payments` SQL migration (`001_create_payments.sql`) and `UNIQUE` `idempotency_key` constraint.
+  - Idempotent `PaymentService.processPayment`, `getPaymentById`, `getPaymentByOrderId`, and `refundPayment` endpoints with Zod validation.
+  - Jest + Supertest integration tests for validation, idempotency, and refund conflicts.
+- **Next Step:** Phase 4 — Docker and Docker Compose (`auth-service` deferred to Phase 6, `api-gateway` to Phase 5).
 

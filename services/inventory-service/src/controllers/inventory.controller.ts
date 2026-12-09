@@ -2,45 +2,45 @@ import { NextFunction, Request, Response } from 'express';
 import { inventoryService } from '../services/inventory.service';
 
 export class InventoryController {
-  createProduct(req: Request, res: Response, next: NextFunction): void {
+  async createProduct(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const product = inventoryService.createProduct(req.body);
+      const product = await inventoryService.createProduct(req.body);
       res.status(201).json({ status: 'success', data: product });
     } catch (err) {
       next(err);
     }
   }
 
-  getAllProducts(_req: Request, res: Response, next: NextFunction): void {
+  async getAllProducts(_req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const products = inventoryService.getAllProducts();
+      const products = await inventoryService.getAllProducts();
       res.status(200).json({ status: 'success', data: products });
     } catch (err) {
       next(err);
     }
   }
 
-  getProductById(req: Request, res: Response, next: NextFunction): void {
+  async getProductById(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const product = inventoryService.getProductById(req.params.id);
+      const product = await inventoryService.getProductById(req.params.id);
       res.status(200).json({ status: 'success', data: product });
     } catch (err) {
       next(err);
     }
   }
 
-  reserveStock(req: Request, res: Response, next: NextFunction): void {
+  async reserveStock(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const product = inventoryService.reserveStock(req.body);
+      const product = await inventoryService.reserveStock(req.body);
       res.status(200).json({ status: 'success', data: product });
     } catch (err) {
       next(err);
     }
   }
 
-  releaseStock(req: Request, res: Response, next: NextFunction): void {
+  async releaseStock(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const product = inventoryService.releaseStock(req.body);
+      const product = await inventoryService.releaseStock(req.body);
       res.status(200).json({ status: 'success', data: product });
     } catch (err) {
       next(err);

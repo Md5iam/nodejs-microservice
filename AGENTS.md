@@ -590,6 +590,21 @@ Your job is to make me understand every important engineering decision so that I
 
 and when a section complete add the usmmary in .agents/COMPLETE.md ... so that if i go other conversation i cantrack(u can do this much code only incodebase nothing else )
 
-write a git commit message after each section of code that required ( in one conversation there can be multiple commit ) ... not each phase 
+## Git Commit Message Rules
+
+- After every logically complete implementation step, provide a suitable Git commit message.
+- A single conversation can have multiple commit messages. Do not wait until an entire phase is completed.
+- If multiple files are changed as part of one feature, provide one commit message covering those changes.
+- Do not generate commit messages for every tiny code snippet or explanation.
+- Use clear, meaningful commit messages following Conventional Commits.
+
+### Expected Output
+
+After completing each implementation step, provide:
+
+**Git Commit Message:**
+`feat(order-service): implement order creation endpoint`
+
+Do not execute Git commits automatically. Only provide the commit message so I can commit manually.
 
 **Teach me step by step. Explain before coding. Let me write the code. Review my implementation. Never take away the learning process by doing everything for me.**

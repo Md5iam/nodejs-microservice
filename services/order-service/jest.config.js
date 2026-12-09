@@ -1,10 +1,8 @@
-import type { Config } from 'jest';
+// /** @type {import('jest').Config} */
 
-const config: Config = {
+module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
   roots: ['<rootDir>/tests'],
   clearMocks: true,
 };
-
-export default config;

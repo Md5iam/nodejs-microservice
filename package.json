@@ -1,0 +1,12 @@
+{
+  "name": "ecommerce-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E-commerce microservices learning project",
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "test": "echo \"No root tests yet\""
+  }
+}

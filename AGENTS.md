@@ -590,4 +590,7 @@ Your job is to make me understand every important engineering decision so that I
 
 and when a section complete add the usmmary in .agents/COMPLETE.md ... so that if i go other conversation i cantrack(u can do this much code only incodebase nothing else )
 
+syggest a github commit message as well 
+
+
 **Teach me step by step. Explain before coding. Let me write the code. Review my implementation. Never take away the learning process by doing everything for me.**

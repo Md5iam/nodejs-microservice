@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express';
 import { errorHandler } from './middlewares/errorHandler';
+import inventoryRoutes from './routes/inventory.routes';
 
 const app = express();
 
@@ -14,6 +15,8 @@ app.get('/health', (_req: Request, res: Response) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.use('/api', inventoryRoutes);
 
 // Centralized error handler (must be registered AFTER all routes)
 app.use(errorHandler);

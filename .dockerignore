@@ -1,0 +1,21 @@
+# Dependencies (will be installed cleanly inside the container)
+**/node_modules
+
+# Compiled output (will be built cleanly inside the container)
+**/dist
+
+# Environment files and secrets (never bake secrets into an image!)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Git and IDE files
+.git
+.gitignore
+.agents
+README.md
+AGENTS.md
+
+# Tests and coverage
+**/coverage
+**/tests
